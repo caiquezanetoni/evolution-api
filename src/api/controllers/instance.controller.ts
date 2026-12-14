@@ -1,4 +1,5 @@
 import { InstanceDto, SetPresenceDto } from '@api/dto/instance.dto';
+import { BaileysStartupService } from '@api/integrations/channel/whatsapp/whatsapp.baileys.service';
 import { ChatwootService } from '@api/integrations/chatbot/chatwoot/services/chatwoot.service';
 import { ProviderFiles } from '@api/provider/sessions';
 import { PrismaRepository } from '@api/repository/repository.service';
@@ -16,7 +17,6 @@ import EventEmitter2 from 'eventemitter2';
 import { v4 } from 'uuid';
 
 import { ProxyController } from './proxy.controller';
-import { BaileysStartupService } from '@api/integrations/channel/whatsapp/whatsapp.baileys.service';
 
 export class InstanceController {
   constructor(
@@ -31,7 +31,7 @@ export class InstanceController {
     private readonly chatwootCache: CacheService,
     private readonly baileysCache: CacheService,
     private readonly providerFiles: ProviderFiles,
-  ) { }
+  ) {}
 
   private readonly logger = new Logger('InstanceController');
 
